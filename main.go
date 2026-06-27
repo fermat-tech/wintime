@@ -1,3 +1,34 @@
+// Command wintime times the execution of a program and prints real, user, and
+// system CPU time to stderr — a Windows port of the Unix time(1) command.
+//
+// # Installation
+//
+// Download the binary from the latest release:
+//
+//	https://github.com/fermat-tech/wintime/releases/latest
+//
+// Or install with Go:
+//
+//	go install github.com/fermat-tech/wintime@latest
+//
+// # Usage
+//
+//	wintime [-f FORMAT] [-p] [--] COMMAND [ARGS...]
+//
+// With no options the output matches GNU time's default format:
+//
+//	real    0m1.234s
+//	user    0m0.015s
+//	sys     0m0.031s
+//
+// The -f flag accepts a GNU-time-style format string. Supported specifiers:
+// %%  literal percent, %C  command and args, %e  real seconds (decimal),
+// %E  real time as [H:]M:SS, %U  user seconds, %S  sys seconds,
+// %P  CPU percentage.
+//
+// The -p flag selects POSIX output (decimal seconds, two places).
+//
+// wintime exits with the same exit code as the timed command.
 package main
 
 import (
